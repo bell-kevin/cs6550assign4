@@ -62,6 +62,25 @@ BEGIN
       );
 
     IF missing_prereqs IS NULL OR array_length(missing_prereqs, 1) IS NULL THEN
+        IF EXISTS (
+            SELECT 1
+            FROM takes
+            WHERE ID = p_student_id
+              AND course_id = p_course_id
+              AND sec_id = p_section_id
+              AND semester = p_semester
+              AND year = p_year
+        ) THEN
+            RAISE NOTICE
+                'Student % is already registered for % (sec_id %, %, %).',
+                student_name,
+                p_course_id,
+                p_section_id,
+                p_semester,
+                p_year;
+            RETURN;
+        END IF;
+
         INSERT INTO takes (ID, course_id, sec_id, semester, year, grade)
         VALUES (p_student_id, p_course_id, p_section_id, p_semester, p_year, NULL);
     ELSE
