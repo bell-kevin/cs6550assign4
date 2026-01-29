@@ -10,19 +10,14 @@ AS $$
 DECLARE
     missing_prereqs text[];
     student_name text;
-    student_exists boolean;
     section_exists boolean;
 BEGIN
-    SELECT EXISTS (
-        SELECT 1
-        FROM student
-        WHERE ID = p_student_id
-    ), name
-    INTO student_exists, student_name
+    SELECT name
+    INTO student_name
     FROM student
     WHERE ID = p_student_id;
 
-    IF NOT student_exists THEN
+    IF NOT FOUND THEN
         RAISE NOTICE 'Student % does not exist.', p_student_id;
         RETURN;
     END IF;
