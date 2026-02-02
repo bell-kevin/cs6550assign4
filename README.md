@@ -44,4 +44,28 @@ Submission
 
 Submit a single file assignment4.sql that contains the stored procedure, function and corresponding execute statements. 
 
+
+Arpit Christi
+
+    AuthorTeacher
+
+Posted Feb 2 1pm
+Discussion Topic: Error in registerStudent stored procedureError in registerStudent stored procedure
+
+The .sql file provided as part of Module 4 contains an error. 
+
+I already changed and updated the file, so the current file should have it fixed. 
+
+If you are planning to use this stored procedure as part of your implementation assignment, please use the fixed stored procedure. 
+
+Here is the statement that will fix it. 
+
+set @limit = (select classroom.capacity from classroom inner join section
+
+ on classroom.building = section.building and classroom.room_number = section.room_number
+
+ where course_id = @s_courseid and sec_id = @s_secid and semester = @s_semester
+
+ and year = @s_year);
+
 <p align="right"><a href="#readme-top">back to top</a></p>
