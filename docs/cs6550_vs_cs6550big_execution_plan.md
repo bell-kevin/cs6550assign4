@@ -38,14 +38,14 @@ python3 scripts/generate_execution_plan_svg.py --input artifacts/comparison/exec
 
 | Database | Top node | Key difference | Execution time |
 |---|---|---|---|
-| `cs6550` | `Sort` over nested loops | Uses `Seq Scan` on `takes` for grade filter and `Materialize` for matching students | `Execution Time: 2.096 ms` |
-| `cs6550big` | `Sort` over nested loops | Uses `Bitmap Heap Scan` + `Bitmap Index Scan` on `takes`, and much larger buffer usage | `Execution Time: 32.873 ms` |
+| `cs6550` | `Sort` over nested loops | Uses `Seq Scan` on `takes` for grade filter and `Materialize` for matching students | `Execution Time: 1.415 ms` |
+| `cs6550big` | `Sort` over nested loops | Uses `Bitmap Heap Scan` + `Bitmap Index Scan` on `takes`, and much larger buffer usage | `Execution Time: 9.518 ms` |
 
 ## Why the plans differ
 
 1. **Cardinality is different**: `cs6550big` has much more data than `cs6550`, so PostgreSQL chooses a different access path for `takes`.
 2. **Operator choice changes**: on the larger dataset, PostgreSQL switches from a simple sequential pass on `takes` to bitmap index/heap access, indicating it expects index-assisted lookup per matching student.
-3. **Runtime/IO impact**: buffer hits jump from `80` (`cs6550`) to `3841` (`cs6550big`), and total execution time increases from ~2 ms to ~33 ms.
+3. **Runtime/IO impact**: buffer hits jump from `80` (`cs6550`) to `3841` (`cs6550big`), and total execution time increases from ~1.4 ms to ~9.5 ms.
 
 ## Execution plan images
 
