@@ -1,66 +1,66 @@
                                                                                                    QUERY PLAN                                                                                                    
 -----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
- Sort  (cost=365.49..365.50 rows=2 width=282) (actual time=31.040..31.045 rows=0 loops=1)
+ Sort  (cost=365.49..365.50 rows=2 width=282) (actual time=9.057..9.059 rows=0 loops=1)
    Output: s.id, s.name, c.title, i.name, t.grade, sec.year
    Sort Key: s.name, sec.year DESC, c.title
    Sort Method: quicksort  Memory: 25kB
    Buffers: shared hit=3841
-   ->  Nested Loop  (cost=5.27..365.48 rows=2 width=282) (actual time=30.817..30.821 rows=0 loops=1)
+   ->  Nested Loop  (cost=5.27..365.48 rows=2 width=282) (actual time=8.930..8.933 rows=0 loops=1)
          Output: s.id, s.name, c.title, i.name, t.grade, sec.year
          Inner Unique: true
          Join Filter: (((t.course_id)::text = (sec.course_id)::text) AND ((t.sec_id)::text = (sec.sec_id)::text) AND ((t.semester)::text = (sec.semester)::text) AND (t.year = sec.year))
          Buffers: shared hit=3835
-         ->  Nested Loop  (cost=5.12..365.19 rows=1 width=520) (actual time=1.085..29.885 rows=346 loops=1)
+         ->  Nested Loop  (cost=5.12..365.19 rows=1 width=520) (actual time=0.613..8.713 rows=346 loops=1)
                Output: s.id, s.name, t.grade, t.course_id, t.sec_id, t.semester, t.year, c.title, c.course_id, tch.course_id, tch.sec_id, tch.semester, tch.year, i.name
                Inner Unique: true
                Buffers: shared hit=3835
-               ->  Nested Loop  (cost=4.97..364.93 rows=1 width=486) (actual time=1.022..28.375 rows=346 loops=1)
+               ->  Nested Loop  (cost=4.97..364.93 rows=1 width=486) (actual time=0.582..8.277 rows=346 loops=1)
                      Output: s.id, s.name, t.grade, t.course_id, t.sec_id, t.semester, t.year, c.title, c.course_id, tch.course_id, tch.sec_id, tch.semester, tch.year, tch.id
                      Join Filter: (((t.course_id)::text = (tch.course_id)::text) AND ((t.sec_id)::text = (tch.sec_id)::text) AND ((t.semester)::text = (tch.semester)::text) AND (t.year = tch.year))
                      Rows Removed by Join Filter: 99
                      Buffers: shared hit=3143
-                     ->  Nested Loop  (cost=4.82..360.72 rows=1 width=354) (actual time=0.792..22.528 rows=346 loops=1)
+                     ->  Nested Loop  (cost=4.82..360.72 rows=1 width=354) (actual time=0.470..6.816 rows=346 loops=1)
                            Output: s.id, s.name, t.grade, t.course_id, t.sec_id, t.semester, t.year, c.title, c.course_id
                            Inner Unique: true
                            Buffers: shared hit=2451
-                           ->  Nested Loop  (cost=4.68..360.24 rows=1 width=202) (actual time=0.697..20.222 rows=346 loops=1)
+                           ->  Nested Loop  (cost=4.68..360.24 rows=1 width=202) (actual time=0.419..6.292 rows=346 loops=1)
                                  Output: s.id, s.name, t.grade, t.course_id, t.sec_id, t.semester, t.year
                                  Buffers: shared hit=1759
-                                 ->  Seq Scan on public.student s  (cost=0.00..23.44 rows=3 width=82) (actual time=0.111..0.992 rows=108 loops=1)
+                                 ->  Seq Scan on public.student s  (cost=0.00..23.44 rows=3 width=82) (actual time=0.245..0.486 rows=108 loops=1)
                                        Output: s.id, s.name, s.dept_name, s.tot_cred
                                        Filter: ((s.dept_name)::text = 'Comp. Sci.'::text)
                                        Rows Removed by Filter: 1892
                                        Buffers: shared hit=15
-                                 ->  Bitmap Heap Scan on public.takes t  (cost=4.68..112.26 rows=1 width=144) (actual time=0.074..0.172 rows=3 loops=108)
+                                 ->  Bitmap Heap Scan on public.takes t  (cost=4.68..112.26 rows=1 width=144) (actual time=0.022..0.053 rows=3 loops=108)
                                        Output: t.id, t.course_id, t.sec_id, t.semester, t.year, t.grade
                                        Recheck Cond: ((s.id)::text = (t.id)::text)
                                        Filter: ((t.grade)::text = ANY ('{A,A-,B+}'::text[]))
                                        Rows Removed by Filter: 11
                                        Heap Blocks: exact=1528
                                        Buffers: shared hit=1744
-                                       ->  Bitmap Index Scan on takes_pkey  (cost=0.00..4.67 rows=52 width=0) (actual time=0.019..0.019 rows=15 loops=108)
+                                       ->  Bitmap Index Scan on takes_pkey  (cost=0.00..4.67 rows=52 width=0) (actual time=0.006..0.006 rows=15 loops=108)
                                              Index Cond: ((t.id)::text = (s.id)::text)
                                              Buffers: shared hit=216
-                           ->  Index Scan using course_pkey on public.course c  (cost=0.15..0.47 rows=1 width=152) (actual time=0.005..0.005 rows=1 loops=346)
+                           ->  Index Scan using course_pkey on public.course c  (cost=0.15..0.47 rows=1 width=152) (actual time=0.001..0.001 rows=1 loops=346)
                                  Output: c.course_id, c.title, c.dept_name, c.credits
                                  Index Cond: ((c.course_id)::text = (t.course_id)::text)
                                  Buffers: shared hit=692
-                     ->  Index Only Scan using teaches_pkey on public.teaches tch  (cost=0.15..4.15 rows=3 width=132) (actual time=0.014..0.015 rows=1 loops=346)
+                     ->  Index Only Scan using teaches_pkey on public.teaches tch  (cost=0.15..4.15 rows=3 width=132) (actual time=0.003..0.004 rows=1 loops=346)
                            Output: tch.id, tch.course_id, tch.sec_id, tch.semester, tch.year
                            Index Cond: (tch.course_id = (c.course_id)::text)
                            Heap Fetches: 445
                            Buffers: shared hit=692
-               ->  Index Scan using instructor_pkey on public.instructor i  (cost=0.15..0.26 rows=1 width=82) (actual time=0.003..0.003 rows=1 loops=346)
+               ->  Index Scan using instructor_pkey on public.instructor i  (cost=0.15..0.26 rows=1 width=82) (actual time=0.001..0.001 rows=1 loops=346)
                      Output: i.id, i.name, i.dept_name, i.salary
                      Index Cond: ((i.id)::text = (tch.id)::text)
                      Buffers: shared hit=692
-         ->  Index Only Scan using section_pkey on public.section sec  (cost=0.15..0.27 rows=1 width=108) (actual time=0.001..0.001 rows=0 loops=346)
+         ->  Index Only Scan using section_pkey on public.section sec  (cost=0.15..0.27 rows=1 width=108) (actual time=0.000..0.000 rows=0 loops=346)
                Output: sec.course_id, sec.sec_id, sec.semester, sec.year
                Index Cond: ((sec.course_id = (tch.course_id)::text) AND (sec.sec_id = (tch.sec_id)::text) AND (sec.semester = (tch.semester)::text) AND (sec.year = tch.year) AND (sec.year >= '2017'::numeric))
                Heap Fetches: 0
  Planning:
    Buffers: shared hit=337
- Planning Time: 17.224 ms
- Execution Time: 32.873 ms
+ Planning Time: 6.916 ms
+ Execution Time: 9.518 ms
 (62 rows)
 
