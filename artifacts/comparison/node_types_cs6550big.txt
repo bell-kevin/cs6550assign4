@@ -1,0 +1,7 @@
+      1 Bitmap Heap Scan
+      1 Bitmap Index Scan
+      2 Index Only Scan
+      2 Index Scan
+      5 Nested Loop
+      1 Seq Scan
+      1 Sort

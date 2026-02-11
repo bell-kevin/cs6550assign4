@@ -1,0 +1,6 @@
+      2 Index Only Scan
+      2 Index Scan
+      1 Materialize
+      5 Nested Loop
+      2 Seq Scan
+      1 Sort

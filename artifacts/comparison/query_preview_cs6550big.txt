@@ -1,0 +1,4 @@
+ id | student_name | course_title | instructor_name | grade 
+----+--------------+--------------+-----------------+-------
+(0 rows)
+

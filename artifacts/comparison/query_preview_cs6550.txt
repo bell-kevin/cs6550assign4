@@ -1,0 +1,13 @@
+  id   | student_name |        course_title        | instructor_name | grade 
+-------+--------------+----------------------------+-----------------+-------
+ 76543 | Brown        | Image Processing           | Brandt          | A
+ 76543 | Brown        | Intro. to Computer Science | Srinivasan      | A
+ 12345 | Shankar      | Robotics                   | Srinivasan      | A
+ 12345 | Shankar      | Database System Concepts   | Srinivasan      | A
+ 12345 | Shankar      | Game Design                | Brandt          | A
+ 54321 | Williams     | Game Design                | Brandt          | B+
+ 54321 | Williams     | Intro. to Computer Science | Srinivasan      | A-
+ 00128 | Zhang        | Database System Concepts   | Srinivasan      | A-
+ 00128 | Zhang        | Intro. to Computer Science | Srinivasan      | A
+(9 rows)
+
