@@ -1,0 +1,31 @@
+digraph QueryPlan {
+  rankdir=TB;
+  graph [fontname="Helvetica"];
+  node [fontname="Helvetica" fontsize=10];
+  edge [fontname="Helvetica" fontsize=9 color="#4a4a4a"];
+  n0 [shape=box style="rounded,filled" fillcolor="#f3f7ff" color="#335c99" label=<<b>Sort</b><br/>Cost: 365.49..365.5<br/>Rows: 0<br/>Actual Time: 20.115 ms>];
+  n1 [shape=box style="rounded,filled" fillcolor="#f3f7ff" color="#335c99" label=<<b>Nested Loop</b><br/>Cost: 5.27..365.48<br/>Rows: 0<br/>Actual Time: 19.704 ms>];
+  n0 -> n1;
+  n2 [shape=box style="rounded,filled" fillcolor="#f3f7ff" color="#335c99" label=<<b>Nested Loop</b><br/>Cost: 5.12..365.19<br/>Rows: 346<br/>Actual Time: 18.854 ms>];
+  n1 -> n2;
+  n3 [shape=box style="rounded,filled" fillcolor="#f3f7ff" color="#335c99" label=<<b>Nested Loop</b><br/>Cost: 4.97..364.93<br/>Rows: 346<br/>Actual Time: 17.391 ms>];
+  n2 -> n3;
+  n4 [shape=box style="rounded,filled" fillcolor="#f3f7ff" color="#335c99" label=<<b>Nested Loop</b><br/>Cost: 4.82..360.72<br/>Rows: 346<br/>Actual Time: 12.046 ms>];
+  n3 -> n4;
+  n5 [shape=box style="rounded,filled" fillcolor="#f3f7ff" color="#335c99" label=<<b>Nested Loop</b><br/>Cost: 4.68..360.24<br/>Rows: 346<br/>Actual Time: 10.362 ms>];
+  n4 -> n5;
+  n6 [shape=box style="rounded,filled" fillcolor="#f3f7ff" color="#335c99" label=<<b>Seq Scan</b><br/>Cost: 0.0..23.44<br/>Rows: 108<br/>Actual Time: 0.88 ms<br/>Relation: student>];
+  n5 -> n6;
+  n7 [shape=box style="rounded,filled" fillcolor="#f3f7ff" color="#335c99" label=<<b>Bitmap Heap Scan</b><br/>Cost: 4.68..112.26<br/>Rows: 3<br/>Actual Time: 0.083 ms<br/>Relation: takes>];
+  n5 -> n7;
+  n8 [shape=box style="rounded,filled" fillcolor="#f3f7ff" color="#335c99" label=<<b>Bitmap Index Scan</b><br/>Cost: 0.0..4.67<br/>Rows: 15<br/>Actual Time: 0.016 ms<br/>Index: takes_pkey>];
+  n7 -> n8;
+  n9 [shape=box style="rounded,filled" fillcolor="#f3f7ff" color="#335c99" label=<<b>Index Scan</b><br/>Cost: 0.15..0.47<br/>Rows: 1<br/>Actual Time: 0.004 ms<br/>Relation: course<br/>Index: course_pkey>];
+  n4 -> n9;
+  n10 [shape=box style="rounded,filled" fillcolor="#f3f7ff" color="#335c99" label=<<b>Index Only Scan</b><br/>Cost: 0.15..4.15<br/>Rows: 1<br/>Actual Time: 0.013 ms<br/>Relation: teaches<br/>Index: teaches_pkey>];
+  n3 -> n10;
+  n11 [shape=box style="rounded,filled" fillcolor="#f3f7ff" color="#335c99" label=<<b>Index Scan</b><br/>Cost: 0.15..0.26<br/>Rows: 1<br/>Actual Time: 0.003 ms<br/>Relation: instructor<br/>Index: instructor_pkey>];
+  n2 -> n11;
+  n12 [shape=box style="rounded,filled" fillcolor="#f3f7ff" color="#335c99" label=<<b>Index Only Scan</b><br/>Cost: 0.15..0.27<br/>Rows: 0<br/>Actual Time: 0.001 ms<br/>Relation: section<br/>Index: section_pkey>];
+  n1 -> n12;
+}
